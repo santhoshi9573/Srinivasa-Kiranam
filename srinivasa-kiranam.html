@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>శ్రీనివాస కిరాణా - Miryalaguda</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans Telugu',sans-serif;background:#fef9f0;min-height:100vh}
+:root{
+  --green:#16a34a;--dkgreen:#14532d;--ltgreen:#f0fdf4;--border:#d1fae5;
+  --orange:#f59e0b;--red:#ef4444;--gray:#6b7280;--txt:#1e3a2f;
+}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(135deg,#16a34a,#065f46);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0003}
+.header-top{display:flex;justify-content:space-between;align-items:center}
+.shop-name{font-size:20px;font-weight:800;letter-spacing:.3px}
+.shop-sub{font-size:11px;opacity:.8;margin-top:1px}
+.header-btns{display:flex;gap:8px}
+.hbtn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.hbtn.active{background:#fff;color:#16a34a}
+
+/* ── NAV TABS ── */
+.nav-tabs{display:flex;background:#fff;border-bottom:2px solid var(--border);position:sticky;top:58px;z-index:99}
+.nav-tab{flex:1;padding:11px 0;border:none;background:none;font-size:12px;font-weight:700;color:var(--gray);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s}
+.nav-tab.active{color:var(--green)}
+.nav-tab .tab-icon{font-size:20px}
+.nav-tab-bar{height:3px;width:30px;border-radius:2px;background:transparent;margin-top:2px}
+.nav-tab.active .nav-tab-bar{background:var(--green)}
+
+/* ── PAGE ── */
+.page{display:none;padding:14px;max-width:520px;margin:0 auto;padding-bottom:30px}
+.page.active{display:block}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 6px #0001;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:700;color:var(--green);margin-bottom:10px}
+
+/* ── SEARCH ── */
+.search-box{width:100%;padding:10px 14px;border-radius:12px;border:2px solid var(--border);font-size:13px;font-family:inherit;background:#fff;outline:none;transition:.2s}
+.search-box:focus{border-color:var(--green)}
+
+/* ── CATEGORY PILLS ── */
+.cats{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin:10px 0}
+.cats::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:5px 12px;border-radius:20px;border:none;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;background:var(--ltgreen);color:var(--green);white-space:nowrap;transition:.15s}
+.cat-pill.active{background:var(--green);color:#fff}
+
+/* ── PRODUCT GRID ── */
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.product-card{background:#fff;border-radius:13px;padding:11px;border:1.5px solid var(--border);transition:.15s;position:relative}
+.product-card.low-stock{border-color:#fca5a5}
+.product-card.out-stock{opacity:.6}
+.prod-name{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:1px}
+.prod-eng{font-size:10px;color:#9ca3af;margin-bottom:5px}
+.prod-price{font-size:15px;font-weight:800;color:var(--green)}
+.prod-unit{font-size:10px;font-weight:400;color:var(--gray)}
+.prod-stock{font-size:10px;color:var(--gray);margin:3px 0 7px}
+.prod-stock.low{color:var(--red)}
+.add-btn{width:100%;padding:7px 0;border-radius:8px;border:none;background:var(--green);color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.add-btn:disabled{background:#e5e7eb;color:#9ca3af;cursor:not-allowed}
+.qty-ctrl{display:flex;align-items:center;justify-content:space-between}
+.qty-btn{width:28px;height:28px;border-radius:8px;border:none;font-size:16px;cursor:pointer;font-weight:700;font-family:inherit}
+.qty-btn.minus{background:var(--ltgreen);color:var(--green);border:1.5px solid var(--border)}
+.qty-btn.plus{background:var(--green);color:#fff}
+.qty-num{font-size:14px;font-weight:800;color:var(--txt)}
+
+/* ── CART ── */
+.cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:none}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:700}
+.cart-item-price{font-size:12px;color:var(--gray)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:2px dashed var(--border);margin-top:4px}
+.cart-total-label{font-size:16px;font-weight:700}
+.cart-total-amt{font-size:20px;font-weight:800;color:var(--green)}
+
+/* ── FORM ── */
+.form-label{font-size:12px;font-weight:700;color:#374151;margin-bottom:4px;display:block}
+.form-input{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);font-size:13px;font-family:inherit;outline:none;transition:.2s;margin-bottom:10px}
+.form-input:focus{border-color:var(--green)}
+.form-select{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);font-size:13px;font-family:inherit;outline:none;background:#fff;margin-bottom:10px}
+
+/* ── PAYMENT OPTIONS ── */
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pay-opt{padding:12px 8px;border-radius:12px;border:2px solid var(--border);background:#fff;cursor:pointer;text-align:center;transition:.15s}
+.pay-opt.selected{border-color:var(--green);background:var(--ltgreen)}
+.pay-opt-icon{font-size:24px;display:block;margin-bottom:4px}
+.pay-opt-label{font-size:11px;font-weight:700;color:var(--txt)}
+
+/* ── BUTTONS ── */
+.btn-primary{width:100%;padding:13px 0;border-radius:12px;border:none;background:var(--green);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s}
+.btn-primary:hover{background:#15803d}
+.btn-primary:disabled{background:#d1d5db;cursor:not-allowed}
+.btn-secondary{padding:10px 20px;border-radius:10px;border:2px solid var(--border);background:#f9fafb;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-danger{padding:7px 12px;border-radius:8px;border:none;background:#fef2f2;color:var(--red);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+
+/* ── UPI QR ── */
+.upi-box{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid var(--border);border-radius:14px;padding:16px;text-align:center;margin-bottom:12px}
+.upi-qr{width:140px;height:140px;background:#fff;border-radius:12px;margin:10px auto;display:flex;align-items:center;justify-content:center;border:2px solid var(--border);font-size:11px;color:var(--gray);padding:8px}
+.upi-id{font-size:15px;font-weight:800;color:var(--green);margin:6px 0 2px}
+.upi-name{font-size:12px;color:var(--gray)}
+
+/* ── ORDER CARD ── */
+.order-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;border:1.5px solid var(--border);box-shadow:0 1px 4px #0001}
+.order-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.order-name{font-size:14px;font-weight:800}
+.order-meta{font-size:11px;color:var(--gray);margin-top:2px}
+.order-amount{font-size:16px;font-weight:800;color:var(--green)}
+.status-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;display:inline-block}
+.status-new{background:#fef3c7;color:#92400e}
+.status-confirmed{background:#dbeafe;color:#1e40af}
+.status-ready{background:#d1fae5;color:#065f46}
+.status-delivered{background:#f0fdf4;color:#15803d}
+.order-items{font-size:12px;color:#374151;margin:6px 0;line-height:1.7}
+.order-addr{font-size:11px;color:var(--gray);margin-bottom:8px}
+.order-pay-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#fef9c3;color:#854d0e;display:inline-block;margin-bottom:8px}
+.status-btns{display:flex;gap:6px}
+.status-btn{flex:1;padding:7px 0;border-radius:8px;border:none;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;background:#f3f4f6;color:#374151}
+.status-btn.active-status{color:#fff}
+
+/* ── STOCK MANAGE ── */
+.stock-item{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--border)}
+.stock-item:last-child{border-bottom:none}
+.stock-info{flex:1}
+.stock-name{font-size:13px;font-weight:700}
+.stock-price{font-size:11px;color:var(--gray)}
+.stock-ctrl{display:flex;align-items:center;gap:6px}
+.stock-num{font-size:13px;font-weight:800;min-width:36px;text-align:center}
+.stock-num.low{color:var(--red)}
+.del-btn{width:28px;height:28px;border-radius:8px;border:none;background:#fef2f2;color:var(--red);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:360px;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:17px;font-weight:800;color:var(--green);margin-bottom:14px}
+
+/* ── SUCCESS ── */
+.success-screen{text-align:center;padding:30px 20px}
+.success-icon{font-size:60px;margin-bottom:12px}
+.success-title{font-size:22px;font-weight:800;color:var(--green);margin-bottom:6px}
+.success-sub{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:20px}
+
+/* ── ALERT BOX ── */
+.alert-box{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:12px;margin-bottom:12px}
+.alert-title{font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px}
+
+/* ── BADGE ── */
+.badge{background:var(--red);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;vertical-align:middle}
+
+/* ── INFO ROW ── */
+.info-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.info-row .label{color:var(--gray)}
+.info-row .value{font-weight:700}
+
+/* ── WHATSAPP BTN ── */
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:12px;border:none;background:#25d366;color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:10px}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:40px 20px;color:var(--gray)}
+.empty-icon{font-size:48px;margin-bottom:10px}
+
+/* ── OWNER LOGIN ── */
+.owner-pin{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+.pin-btn{padding:16px;border-radius:12px;border:2px solid var(--border);background:#fff;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s}
+.pin-btn:hover{border-color:var(--green);background:var(--ltgreen)}
+.pin-display{background:var(--ltgreen);border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;font-size:28px;font-weight:800;letter-spacing:12px;color:var(--green);margin-bottom:4px;min-height:60px}
+
+@media(min-width:500px){.product-grid{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="shop-name">🏪 శ్రీనివాస కిరాణా</div>
+      <div class="shop-sub">మిర్యాలగూడ • 📞 9989896904</div>
+    </div>
+    <div class="header-btns">
+      <button class="hbtn active" id="btn-customer" onclick="switchMode('customer')">🛒 కస్టమర్</button>
+      <button class="hbtn" id="btn-owner" onclick="switchMode('owner')">🔑 Owner</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CUSTOMER SECTION ══ -->
+<div id="customer-section">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('shop')" id="tab-shop">
+      <span class="tab-icon">🛒</span><span>షాప్</span><div class="nav-tab-bar"></div>
+    </button>
+    <button class="nav-tab" onclick="showTab('cart')" id="tab-cart">
+      <span class="tab-icon">🧺</span><span>కార్ట్<span class="badge" id="cart-badge" style="display:none">0</span></span><div class="nav-tab-bar"></div>
+    </button>
+    <button class="nav-tab" onclick="showTab('track')" id="tab-track">
+      <span class="tab-icon">📦</span><span>ట్రాక్</span><div class="nav-tab-bar"></div>
+    </button>
+  </div>
+
+  <!-- SHOP PAGE -->
+  <div class="page active" id="page-shop">
+    <div style="margin-bottom:10px">
+      <input class="search-box" placeholder="🔍 వస్తువు వెతకండి (తెలుగు / English)..." id="search-input" oninput="renderProducts()"/>
+    </div>
+    <div class="cats" id="cat-pills"></div>
+    <div id="product-count" style="font-size:11px;color:#9ca3af;margin-bottom:8px"></div>
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+
+  <!-- CART PAGE -->
+  <div class="page" id="page-cart">
+    <div id="cart-content"></div>
+  </div>
+
+  <!-- TRACK PAGE -->
+  <div class="page" id="page-track">
+    <div class="card">
+      <div class="card-title">📦 మీ ఆర్డర్ ట్రాక్ చేయండి</div>
+      <input class="form-input" id="track-phone" placeholder="మీ ఫోన్ నంబర్ ఎంటర్ చేయండి"/>
+      <button class="btn-primary" onclick="trackOrder()">ట్రాక్ చేయండి</button>
+    </div>
+    <div id="track-results"></div>
+  </div>
+</div>
+
+<!-- ══ OWNER SECTION ══ -->
+<div id="owner-section" style="display:none">
+  <!-- PIN SCREEN -->
+  <div id="owner-login" style="max-width:360px;margin:30px auto;padding:20px">
+    <div class="card" style="text-align:center">
+      <div style="font-size:36px;margin-bottom:8px">🔑</div>
+      <div class="card-title" style="font-size:17px">Owner Login</div>
+      <div style="font-size:12px;color:var(--gray);margin-bottom:14px">4-digit PIN నొక్కండి</div>
+      <div class="pin-display" id="pin-display">_ _ _ _</div>
+      <div style="font-size:11px;color:var(--gray);margin-bottom:10px">(Default PIN: 1234)</div>
+      <div class="owner-pin">
+        <button class="pin-btn" onclick="pinPress('1')">1</button>
+        <button class="pin-btn" onclick="pinPress('2')">2</button>
+        <button class="pin-btn" onclick="pinPress('3')">3</button>
+        <button class="pin-btn" onclick="pinPress('4')">4</button>
+        <button class="pin-btn" onclick="pinPress('5')">5</button>
+        <button class="pin-btn" onclick="pinPress('6')">6</button>
+        <button class="pin-btn" onclick="pinPress('7')">7</button>
+        <button class="pin-btn" onclick="pinPress('8')">8</button>
+        <button class="pin-btn" onclick="pinPress('9')">9</button>
+        <button class="pin-btn" onclick="pinPress('C')" style="color:var(--red)">✕</button>
+        <button class="pin-btn" onclick="pinPress('0')">0</button>
+        <button class="pin-btn" onclick="pinPress('OK')" style="background:var(--green);color:#fff;border-color:var(--green)">✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER DASHBOARD -->
+  <div id="owner-dashboard" style="display:none">
+    <div style="background:#fff;padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:12px;font-weight:700;color:var(--green)">🔑 Owner Mode</div>
+      <button onclick="openChangePinModal()" style="background:#fef9f0;border:1.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;color:var(--green);font-family:inherit">🔐 PIN మార్చు</button>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showOwnerTab('orders')" id="otab-orders">
+        <span class="tab-icon">📋</span><span>ఆర్డర్లు</span><div class="nav-tab-bar"></div>
+      </button>
+      <button class="nav-tab" onclick="showOwnerTab('stock')" id="otab-stock">
+        <span class="tab-icon">📦</span><span>స్టాక్</span><div class="nav-tab-bar"></div>
+      </button>
+      <button class="nav-tab" onclick="showOwnerTab('add')" id="otab-add">
+        <span class="tab-icon">➕</span><span>వస్తువు</span><div class="nav-tab-bar"></div>
+      </button>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div class="page active" id="opage-orders" style="display:block">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-weight:800;font-size:15px;color:var(--green)">📋 అన్ని ఆర్డర్లు</div>
+        <button class="btn-danger" onclick="if(confirm('అన్ని completed ఆర్డర్లు తొలగించాలా?'))clearDelivered()">Completed తొలగించు</button>
+      </div>
+      <div id="owner-orders"></div>
+    </div>
+
+    <!-- STOCK TAB -->
+    <div class="page" id="opage-stock" style="display:none">
+      <div style="font-weight:800;font-size:15px;color:var(--green);margin-bottom:4px">📦 స్టాక్ నిర్వహణ</div>
+      <div style="font-size:11px;color:var(--gray);margin-bottom:12px" id="stock-count"></div>
+      <div id="low-stock-alert"></div>
+      <input class="search-box" placeholder="🔍 వస్తువు వెతకండి..." id="stock-search" oninput="renderStockList()" style="margin-bottom:12px"/>
+      <div class="card" style="padding:10px">
+        <div id="stock-list"></div>
+      </div>
+    </div>
+
+    <!-- ADD PRODUCT TAB -->
+    <div class="page" id="opage-add" style="display:none">
+      <div class="card">
+        <div class="card-title">➕ కొత్త వస్తువు జోడించండి</div>
+        <label class="form-label">తెలుగు పేరు *</label>
+        <input class="form-input" id="new-telugu" placeholder="ఉదా: మిల్కీ బార్"/>
+        <label class="form-label">English పేరు</label>
+        <input class="form-input" id="new-english" placeholder="e.g. Milky Bar"/>
+        <label class="form-label">ధర (₹) *</label>
+        <input class="form-input" id="new-price" type="number" placeholder="ఉదా: 25"/>
+        <label class="form-label">స్టాక్ పరిమాణం</label>
+        <input class="form-input" id="new-stock" type="number" placeholder="ఉదా: 50" value="50"/>
+        <label class="form-label">యూనిట్</label>
+        <select class="form-select" id="new-unit">
+          <option>kg</option><option>gm</option><option>litre</option><option>ml</option>
+          <option>pcs</option><option>pkt</option><option>dozen</option><option>bunch</option>
+        </select>
+        <label class="form-label">విభాగం</label>
+        <select class="form-select" id="new-category">
+          <option value="rice">🌾 బియ్యం/ధాన్యాలు</option>
+          <option value="dal">🫘 పప్పులు</option>
+          <option value="flour">🥣 పిండి</option>
+          <option value="oil">🫙 నూనె/నెయ్యి</option>
+          <option value="spices">🌶️ మసాలాలు</option>
+          <option value="tea">☕ టీ/కాఫీ/డ్రింక్స్</option>
+          <option value="snacks">🍿 స్నాక్స్</option>
+          <option value="soap">🧼 సబ్బులు</option>
+          <option value="pooja">🪔 పూజ సామాన్లు</option>
+          <option value="pickles">🥫 పచ్చళ్ళు</option>
+          <option value="dairy">🥛 పాల వస్తువులు</option>
+          <option value="noodles">🍜 నూడుల్స్</option>
+          <option value="veggies">🥦 కూరగాయలు</option>
+          <option value="fruits">🍎 పండ్లు</option>
+          <option value="health" selected>💊 ఇతర వస్తువులు</option>
+        </select>
+        <button class="btn-primary" onclick="addProduct()">✅ జోడించు</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ORDER MODAL ══ -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <div class="modal-title">📝 ఆర్డర్ వివరాలు</div>
+
+    <label class="form-label">మీ పేరు *</label>
+    <input class="form-input" id="cust-name" placeholder="మీ పూర్తి పేరు"/>
+
+    <label class="form-label">ఫోన్ నంబర్ *</label>
+    <input class="form-input" id="cust-phone" type="tel" placeholder="10-digit phone number"/>
+
+    <label class="form-label">డెలివరీ చిరునామా *</label>
+    <textarea class="form-input" id="cust-address" rows="3" placeholder="ఇల్లు నంబర్, వీధి పేరు, మిర్యాలగూడ..." style="resize:none"></textarea>
+
+    <label class="form-label">Payment పద్ధతి</label>
+    <div class="pay-options">
+      <div class="pay-opt selected" id="pay-cod" onclick="selectPay('cod')">
+        <span class="pay-opt-icon">💵</span>
+        <div class="pay-opt-label">Cash on Delivery</div>
+      </div>
+      <div class="pay-opt" id="pay-upi" onclick="selectPay('upi')">
+        <span class="pay-opt-icon">📱</span>
+        <div class="pay-opt-label">PhonePe / UPI</div>
+      </div>
+    </div>
+
+    <div id="upi-section" style="display:none">
+      <div class="upi-box">
+        <div style="font-weight:800;font-size:13px;color:var(--green)">📱 UPI లో Pay చేయండి</div>
+        <div class="upi-qr" id="upi-qr-box">
+          <!-- QR will be generated here -->
+          <canvas id="qr-canvas" width="120" height="120"></canvas>
+        </div>
+        <div class="upi-id" id="upi-id-display">9989896904@ybl</div>
+        <div class="upi-name">శ్రీనివాస కిరాణా - Miryalaguda</div>
+        <div style="font-size:12px;font-weight:700;color:var(--orange);margin-top:8px">
+          మొత్తం: ₹<span id="upi-amount">0</span>
+        </div>
+        <div style="font-size:11px;color:var(--gray);margin-top:4px">Pay చేసిన తర్వాత Screenshot పంపించండి</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <button class="btn-secondary" onclick="closeModal()">రద్దు</button>
+      <button class="btn-primary" onclick="placeOrder()" style="flex:1">✅ ఆర్డర్ పంపించండి</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUCCESS MODAL ══ -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="success-screen">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">ఆర్డర్ అయింది!</div>
+      <div class="success-sub" id="success-msg"></div>
+      <div class="card" id="success-details" style="text-align:left;margin-bottom:14px"></div>
+      <button class="wa-btn" id="wa-notify-btn">
+        <span style="font-size:20px">📲</span> WhatsApp లో Confirm చేయండి
+      </button>
+      <button class="btn-primary" onclick="closeSuccess()" style="margin-top:10px;background:#374151">
+        సరే, మూసివేయి
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══ DATA ══
+const SHOP = {
+  name: "శ్రీనివాస కిరాణా",
+  phone: "9989896904",
+  upi: "9989896904@ybl",
+  owner_pin: "1234",
+  city: "మిర్యాలగూడ"
+};
+
+const CATEGORIES = [
+  {id:"all",label:"అన్నీ",icon:"🏪"},
+  {id:"rice",label:"బియ్యం",icon:"🌾"},
+  {id:"dal",label:"పప్పులు",icon:"🫘"},
+  {id:"flour",label:"పిండి",icon:"🥣"},
+  {id:"oil",label:"నూనె",icon:"🫙"},
+  {id:"spices",label:"మసాలాలు",icon:"🌶️"},
+  {id:"tea",label:"టీ/కాఫీ",icon:"☕"},
+  {id:"snacks",label:"స్నాక్స్",icon:"🍿"},
+  {id:"soap",label:"సబ్బులు",icon:"🧼"},
+  {id:"pooja",label:"పూజ",icon:"🪔"},
+  {id:"pickles",label:"పచ్చళ్ళు",icon:"🥫"},
+  {id:"dairy",label:"పాలు",icon:"🥛"},
+  {id:"noodles",label:"నూడుల్స్",icon:"🍜"},
+  {id:"veggies",label:"కూరగాయలు",icon:"🥦"},
+  {id:"fruits",label:"పండ్లు",icon:"🍎"},
+  {id:"health",label:"ఇతరాలు",icon:"💊"},
+];
+
+let products = [
+  {id:1,telugu:"సోనా మసూరి బియ్యం",english:"Sona Masoori Rice",unit:"kg",price:55,stock:100,category:"rice"},
+  {id:2,telugu:"బాస్మతి బియ్యం",english:"Basmati Rice",unit:"kg",price:90,stock:50,category:"rice"},
+  {id:3,telugu:"ఇడ్లీ బియ్యం",english:"Idli Rice",unit:"kg",price:50,stock:40,category:"rice"},
+  {id:4,telugu:"అటుకులు",english:"Poha / Flattened Rice",unit:"kg",price:60,stock:30,category:"rice"},
+  {id:5,telugu:"రవ్వ",english:"Rava / Sooji",unit:"kg",price:50,stock:35,category:"rice"},
+  {id:6,telugu:"సాబూదానా",english:"Sabudana / Sago",unit:"kg",price:90,stock:15,category:"rice"},
+  {id:7,telugu:"గోధుమ పిండి",english:"Wheat Flour / Atta",unit:"kg",price:45,stock:50,category:"flour"},
+  {id:8,telugu:"మైదా పిండి",english:"Maida",unit:"kg",price:40,stock:30,category:"flour"},
+  {id:9,telugu:"బేసన్ పిండి",english:"Besan / Gram Flour",unit:"kg",price:80,stock:25,category:"flour"},
+  {id:10,telugu:"రాగి పిండి",english:"Ragi Flour",unit:"kg",price:70,stock:20,category:"flour"},
+  {id:11,telugu:"కందిపప్పు",english:"Toor Dal",unit:"kg",price:130,stock:40,category:"dal"},
+  {id:12,telugu:"మినපපప్పు",english:"Moong Dal Yellow",unit:"kg",price:120,stock:35,category:"dal"},
+  {id:13,telugu:"మసూర్ పప్పు",english:"Masoor Dal",unit:"kg",price:110,stock:30,category:"dal"},
+  {id:14,telugu:"శనగపప్పు",english:"Chana Dal",unit:"kg",price:100,stock:30,category:"dal"},
+  {id:15,telugu:"మినుములు",english:"Urad Dal Black",unit:"kg",price:140,stock:25,category:"dal"},
+  {id:16,telugu:"పెసలు",english:"Green Moong Whole",unit:"kg",price:110,stock:25,category:"dal"},
+  {id:17,telugu:"శనగలు",english:"Chickpeas",unit:"kg",price:90,stock:30,category:"dal"},
+  {id:18,telugu:"సన్ఫ్లవర్ నూనె",english:"Sunflower Oil",unit:"litre",price:160,stock:30,category:"oil"},
+  {id:19,telugu:"వేరుశనగ నూనె",english:"Groundnut Oil",unit:"litre",price:200,stock:20,category:"oil"},
+  {id:20,telugu:"కొబ్బరి నూనె",english:"Coconut Oil",unit:"litre",price:220,stock:15,category:"oil"},
+  {id:21,telugu:"నెయ్యి (ఘీ)",english:"Desi Ghee",unit:"litre",price:550,stock:10,category:"oil"},
+  {id:22,telugu:"వనస్పతి",english:"Vanaspati / Dalda",unit:"kg",price:120,stock:20,category:"oil"},
+  {id:23,telugu:"ఉప్పు",english:"Salt Iodized",unit:"kg",price:20,stock:80,category:"spices"},
+  {id:24,telugu:"చక్కెర",english:"Sugar",unit:"kg",price:42,stock:80,category:"spices"},
+  {id:25,telugu:"బెల్లం",english:"Jaggery / Gur",unit:"kg",price:60,stock:40,category:"spices"},
+  {id:26,telugu:"మిర్చి పొడి",english:"Red Chilli Powder",unit:"kg",price:200,stock:20,category:"spices"},
+  {id:27,telugu:"పసుపు పొడి",english:"Turmeric Powder",unit:"kg",price:150,stock:20,category:"spices"},
+  {id:28,telugu:"కొత్తిమీర పొడి",english:"Coriander Powder",unit:"kg",price:160,stock:15,category:"spices"},
+  {id:29,telugu:"జీలకర్ర",english:"Cumin / Jeera",unit:"kg",price:400,stock:10,category:"spices"},
+  {id:30,telugu:"ఆవాలు",english:"Mustard Seeds",unit:"kg",price:120,stock:15,category:"spices"},
+  {id:31,telugu:"మెంతులు",english:"Fenugreek Seeds",unit:"kg",price:90,stock:15,category:"spices"},
+  {id:32,telugu:"చింతపండు",english:"Tamarind",unit:"kg",price:150,stock:20,category:"spices"},
+  {id:33,telugu:"గరం మసాలా",english:"Garam Masala",unit:"pkt",price:40,stock:25,category:"spices"},
+  {id:34,telugu:"సాంబార్ పొడి",english:"Sambar Powder",unit:"pkt",price:30,stock:25,category:"spices"},
+  {id:35,telugu:"బిర్యానీ మసాలా",english:"Biryani Masala",unit:"pkt",price:45,stock:20,category:"spices"},
+  {id:36,telugu:"టాటా టీ",english:"Tata Tea Premium",unit:"pkt",price:60,stock:50,category:"tea"},
+  {id:37,telugu:"రెడ్ లేబుల్ టీ",english:"Red Label Tea",unit:"pkt",price:65,stock:40,category:"tea"},
+  {id:38,telugu:"బ్రూ కాఫీ",english:"Bru Coffee",unit:"pkt",price:55,stock:30,category:"tea"},
+  {id:39,telugu:"నెస్కాఫే",english:"Nescafe",unit:"pkt",price:80,stock:20,category:"tea"},
+  {id:40,telugu:"హార్లిక్స్",english:"Horlicks",unit:"pkt",price:120,stock:20,category:"tea"},
+  {id:41,telugu:"బోర్న్‌విటా",english:"Bournvita",unit:"pkt",price:110,stock:20,category:"tea"},
+  {id:42,telugu:"ఫ్రూటీ",english:"Frooti Mango",unit:"pcs",price:20,stock:50,category:"tea"},
+  {id:43,telugu:"మాజా",english:"Maaza Mango",unit:"pcs",price:20,stock:50,category:"tea"},
+  {id:44,telugu:"పార్లే-జి",english:"Parle-G Biscuit",unit:"pkt",price:10,stock:120,category:"snacks"},
+  {id:45,telugu:"గుడ్ డే బిస్కెట్",english:"Good Day Cashew",unit:"pkt",price:30,stock:60,category:"snacks"},
+  {id:46,telugu:"లేస్ చిప్స్",english:"Lays Chips",unit:"pkt",price:20,stock:80,category:"snacks"},
+  {id:47,telugu:"కుర్కురే",english:"Kurkure Masala",unit:"pkt",price:20,stock:70,category:"snacks"},
+  {id:48,telugu:"మురుకు",english:"Murukku",unit:"pkt",price:40,stock:30,category:"snacks"},
+  {id:49,telugu:"మిక్చర్",english:"Mixture Snack",unit:"pkt",price:30,stock:40,category:"snacks"},
+  {id:50,telugu:"5స్టార్ చాక్లెట్",english:"5 Star Chocolate",unit:"pcs",price:10,stock:60,category:"snacks"},
+  {id:51,telugu:"లైఫ్‌బాయ్ సబ్బు",english:"Lifebuoy Soap",unit:"pcs",price:35,stock:60,category:"soap"},
+  {id:52,telugu:"డెట్టాల్ సబ్బు",english:"Dettol Soap",unit:"pcs",price:45,stock:50,category:"soap"},
+  {id:53,telugu:"సర్ఫ్ ఎక్సెల్",english:"Surf Excel Detergent",unit:"kg",price:120,stock:30,category:"soap"},
+  {id:54,telugu:"విమ్ బార్",english:"Vim Dishwash Bar",unit:"pcs",price:30,stock:50,category:"soap"},
+  {id:55,telugu:"కాల్గేట్",english:"Colgate Toothpaste",unit:"pcs",price:65,stock:40,category:"soap"},
+  {id:56,telugu:"పారాచూట్ నూనె",english:"Parachute Hair Oil",unit:"pkt",price:55,stock:30,category:"soap"},
+  {id:57,telugu:"క్లినిక్ ప్లస్ షాంపూ",english:"Clinic Plus Shampoo",unit:"pkt",price:80,stock:25,category:"soap"},
+  {id:58,telugu:"హిట్ స్ప్రే",english:"HIT Insect Spray",unit:"pcs",price:120,stock:15,category:"soap"},
+  {id:59,telugu:"అగరుబత్తీలు",english:"Agarbatti Incense",unit:"pkt",price:30,stock:50,category:"pooja"},
+  {id:60,telugu:"కర్పూరం",english:"Camphor Tablets",unit:"pkt",price:25,stock:40,category:"pooja"},
+  {id:61,telugu:"కుంకుమ",english:"Kumkum Red Powder",unit:"pkt",price:15,stock:60,category:"pooja"},
+  {id:62,telugu:"పసుపు ముద్ద",english:"Turmeric Stick",unit:"pcs",price:10,stock:50,category:"pooja"},
+  {id:63,telugu:"మామిడి పచ్చడి",english:"Mango Pickle Avakaya",unit:"kg",price:250,stock:15,category:"pickles"},
+  {id:64,telugu:"గోంగూర పచ్చడి",english:"Gongura Pickle",unit:"kg",price:220,stock:15,category:"pickles"},
+  {id:65,telugu:"టమాటో సాస్",english:"Tomato Ketchup",unit:"pkt",price:60,stock:25,category:"pickles"},
+  {id:66,telugu:"అమూల్ బటర్",english:"Amul Butter",unit:"pcs",price:55,stock:30,category:"dairy"},
+  {id:67,telugu:"నెయ్యి (ప్యాకెట్)",english:"Packed Ghee 500ml",unit:"pcs",price:280,stock:15,category:"dairy"},
+  {id:68,telugu:"పాల పొడి",english:"Milk Powder",unit:"pkt",price:80,stock:25,category:"dairy"},
+  {id:69,telugu:"మాగీ నూడుల్స్",english:"Maggi 2-Min Noodles",unit:"pkt",price:14,stock:100,category:"noodles"},
+  {id:70,telugu:"యిప్పీ నూడుల్స్",english:"Yippee Noodles",unit:"pkt",price:14,stock:80,category:"noodles"},
+  {id:71,telugu:"MTR ఇన్స్టంట్ ఉప్మా",english:"MTR Instant Upma",unit:"pkt",price:30,stock:40,category:"noodles"},
+  {id:72,telugu:"వర్మిసెల్లి",english:"Vermicelli Semiya",unit:"kg",price:70,stock:20,category:"noodles"},
+  {id:73,telugu:"ఉల్లిపాయలు",english:"Onions",unit:"kg",price:30,stock:50,category:"veggies"},
+  {id:74,telugu:"బంగాళదుంపలు",english:"Potatoes",unit:"kg",price:25,stock:50,category:"veggies"},
+  {id:75,telugu:"టమాటాలు",english:"Tomatoes",unit:"kg",price:30,stock:30,category:"veggies"},
+  {id:76,telugu:"పచ్చి మిర్చి",english:"Green Chillies",unit:"kg",price:60,stock:10,category:"veggies"},
+  {id:77,telugu:"నిమ్మకాయలు",english:"Lemons",unit:"pcs",price:5,stock:50,category:"veggies"},
+  {id:78,telugu:"కొబ్బరి కాయ",english:"Coconut",unit:"pcs",price:30,stock:20,category:"veggies"},
+  {id:79,telugu:"అరటిపండ్లు",english:"Bananas",unit:"dozen",price:40,stock:10,category:"fruits"},
+  {id:80,telugu:"ఆపిల్",english:"Apple",unit:"kg",price:150,stock:10,category:"fruits"},
+  {id:81,telugu:"డెట్టాల్ లిక్విడ్",english:"Dettol Antiseptic",unit:"pcs",price:80,stock:20,category:"health"},
+  {id:82,telugu:"విక్స్ వేపోరబ్",english:"Vicks VapoRub",unit:"pcs",price:35,stock:30,category:"health"},
+  {id:83,telugu:"కొవ్వొత్తులు",english:"Wax Candles",unit:"pkt",price:20,stock:40,category:"health"},
+  {id:84,telugu:"మ్యాచ్ పెట్టె",english:"Matchbox",unit:"pcs",price:3,stock:100,category:"health"},
+  {id:85,telugu:"కవర్లు",english:"Carry Bags",unit:"pkt",price:10,stock:100,category:"health"},
+];
+
+let cart = {};
+let orders = JSON.parse(localStorage.getItem('srinivasa_orders')||'[]');
+let activeCategory = "all";
+let paymentMethod = "cod";
+let pinEntry = "";
+
+// ══ SAVE / LOAD ══
+function saveOrders(){ localStorage.setItem('srinivasa_orders', JSON.stringify(orders)); }
+function saveProducts(){ localStorage.setItem('srinivasa_products', JSON.stringify(products)); }
+const saved = localStorage.getItem('srinivasa_products');
+if(saved) products = JSON.parse(saved);
+
+// ══ MODE SWITCH ══
+function switchMode(mode){
+  document.getElementById('customer-section').style.display = mode==='customer'?'block':'none';
+  document.getElementById('owner-section').style.display = mode==='owner'?'block':'none';
+  document.getElementById('btn-customer').classList.toggle('active', mode==='customer');
+  document.getElementById('btn-owner').classList.toggle('active', mode==='owner');
+  if(mode==='owner'){ pinEntry=""; updatePinDisplay(); }
+}
+
+// ══ CUSTOMER TABS ══
+function showTab(name){
+  ['shop','cart','track'].forEach(t=>{
+    document.getElementById('page-'+t).classList.toggle('active', t===name);
+    document.getElementById('tab-'+t).classList.toggle('active', t===name);
+  });
+  if(name==='cart') renderCart();
+  if(name==='track') document.getElementById('track-results').innerHTML='';
+}
+
+// Fruits, snacks, health categories hidden from customers
+const CUSTOMER_HIDDEN = ['fruits','snacks','health'];
+
+// ══ CATEGORIES ══
+function renderCategories(){
+  const el = document.getElementById('cat-pills');
+  const visible = CATEGORIES.filter(c => !CUSTOMER_HIDDEN.includes(c.id));
+  el.innerHTML = visible.map(c=>`
+    <button class="cat-pill${c.id===activeCategory?' active':''}" onclick="setCategory('${c.id}')">
+      ${c.icon} ${c.label}
+    </button>`).join('');
+}
+
+function setCategory(id){ activeCategory=id; renderCategories(); renderProducts(); }
+
+// ══ PRODUCTS ══
+function renderProducts(){
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const list = products.filter(p=>{
+    const ms = !q || p.telugu.includes(q) || p.english.toLowerCase().includes(q);
+    const mc = activeCategory==='all' || p.category===activeCategory;
+    const custOk = !CUSTOMER_HIDDEN.includes(p.category);
+    return ms && mc && custOk;
+  });
+  document.getElementById('product-count').textContent = list.length+' వస్తువులు';
+  document.getElementById('product-grid').innerHTML = list.map(p=>{
+    const inCart = cart[p.id]||0;
+    const low = p.stock>0 && p.stock<15;
+    const out = p.stock===0;
+    return `<div class="product-card${low?' low-stock':''}${out?' out-stock':''}">
+      <div class="prod-name">${p.telugu}</div>
+      <div class="prod-eng">${p.english}</div>
+      <div><span class="prod-price">₹${p.price}</span><span class="prod-unit">/${p.unit}</span></div>
+      <div class="prod-stock${low?' low':''}">${out?'❌ అయిపోయింది':low?'⚠️ తక్కువ: '+p.stock:'స్టాక్: '+p.stock}</div>
+      ${inCart>0?`
+        <div class="qty-ctrl">
+          <button class="qty-btn minus" onclick="updateCart(${p.id},-1)">−</button>
+          <span class="qty-num">${inCart}</span>
+          <button class="qty-btn plus" onclick="updateCart(${p.id},1)">+</button>
+        </div>`:`
+        <button class="add-btn" ${out?'disabled':''} onclick="updateCart(${p.id},1)">
+          ${out?'లేదు':'+ కార్ట్'}
+        </button>`}
+    </div>`;
+  }).join('');
+}
+
+function updateCart(id, delta){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const cur = cart[id]||0;
+  const nw = Math.max(0, cur+delta);
+  if(nw===0) delete cart[id]; else cart[id]=nw;
+  updateCartBadge();
+  renderProducts();
+}
+
+function updateCartBadge(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  const badge = document.getElementById('cart-badge');
+  badge.style.display = count>0?'inline-flex':'none';
+  badge.textContent = count;
+}
+
+// ══ CART ══
+function renderCart(){
+  const keys = Object.keys(cart);
+  if(keys.length===0){
+    document.getElementById('cart-content').innerHTML=`
+      <div class="empty"><div class="empty-icon">🧺</div><div>కార్ట్ ఖాళీగా ఉంది</div>
+      <button class="btn-primary" style="margin-top:14px;max-width:200px" onclick="showTab('shop')">షాప్ కు వెళ్ళండి</button></div>`;
+    return;
+  }
+  const total = keys.reduce((s,id)=>{
+    const p=products.find(x=>x.id==id); return s+(p?p.price*cart[id]:0);},0);
+  const items = keys.map(id=>{
+    const p=products.find(x=>x.id==id); if(!p)return '';
+    return `<div class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.telugu}</div>
+        <div class="cart-item-price">₹${p.price} × ${cart[id]} = ₹${p.price*cart[id]}</div>
+      </div>
+      <div class="qty-ctrl" style="gap:8px">
+        <button class="qty-btn minus" onclick="updateCart(${p.id},-1);renderCart()">−</button>
+        <span class="qty-num">${cart[id]}</span>
+        <button class="qty-btn plus" onclick="updateCart(${p.id},1);renderCart()">+</button>
+      </div>
+    </div>`;}).join('');
+
+  document.getElementById('cart-content').innerHTML=`
+    <div class="card">
+      <div class="card-title">🧺 మీ కార్ట్ (${keys.length} వస్తువులు)</div>
+      ${items}
+      <div class="cart-total-row">
+        <div class="cart-total-label">మొత్తం</div>
+        <div class="cart-total-amt">₹${total}</div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="openOrderModal()">📝 ఆర్డర్ ఇవ్వండి</button>`;
+}
+
+// ══ ORDER MODAL ══
+function openOrderModal(){
+  const keys=Object.keys(cart);
+  if(!keys.length){alert('కార్ట్ ఖాళీగా ఉంది!');return;}
+  document.getElementById('order-modal').classList.add('open');
+  selectPay('cod');
+  const total=keys.reduce((s,id)=>{const p=products.find(x=>x.id==id);return s+(p?p.price*cart[id]:0);},0);
+  document.getElementById('upi-amount').textContent=total;
+  generateQR(total);
+}
+function closeModal(){ document.getElementById('order-modal').classList.remove('open'); }
+
+function selectPay(method){
+  paymentMethod=method;
+  document.getElementById('pay-cod').classList.toggle('selected',method==='cod');
+  document.getElementById('pay-upi').classList.toggle('selected',method==='upi');
+  document.getElementById('upi-section').style.display=method==='upi'?'block':'none';
+}
+
+// Simple QR using canvas (draws UPI string as visual pattern)
+function generateQR(amount){
+  const upiUrl = `upi://pay?pa=${SHOP.upi}&pn=${encodeURIComponent(SHOP.name)}&am=${amount}&cu=INR`;
+  const canvas = document.getElementById('qr-canvas');
+  const ctx = canvas.getContext('2d');
+  // Draw simple visual placeholder with UPI info
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,120,120);
+  ctx.fillStyle='#16a34a';
+  // Draw border squares (QR-like)
+  [[0,0],[86,0],[0,86]].forEach(([x,y])=>{
+    ctx.fillRect(x+2,y+2,32,32); ctx.fillStyle='#fff';
+    ctx.fillRect(x+6,y+6,24,24); ctx.fillStyle='#16a34a';
+    ctx.fillRect(x+10,y+10,16,16); ctx.fillStyle='#16a34a';
+  });
+  // Center text
+  ctx.fillStyle='#15803d'; ctx.font='bold 9px sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('SCAN & PAY',60,54);
+  ctx.fillText('₹'+amount,60,66);
+  ctx.font='7px sans-serif'; ctx.fillStyle='#6b7280';
+  ctx.fillText(SHOP.upi,60,80);
+  document.getElementById('upi-id-display').textContent = SHOP.upi;
+}
+
+function placeOrder(){
+  const name=document.getElementById('cust-name').value.trim();
+  const phone=document.getElementById('cust-phone').value.trim();
+  const address=document.getElementById('cust-address').value.trim();
+  if(!name){alert('పేరు ఎంటర్ చేయండి');return;}
+  if(!phone||phone.length<10){alert('సరైన ఫోన్ నంబర్ ఎంటర్ చేయండి');return;}
+  if(!address){alert('చిరునామా ఎంటర్ చేయండి');return;}
+
+  const items=Object.keys(cart).map(id=>{
+    const p=products.find(x=>x.id==id);
+    return p?{id:p.id,telugu:p.telugu,english:p.english,price:p.price,unit:p.unit,qty:cart[id]}:null;
+  }).filter(Boolean);
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const orderId='ORD'+Date.now().toString().slice(-6);
+
+  const order={
+    id:orderId, name, phone, address,
+    payment: paymentMethod, items, total,
+    status:'new', time: new Date().toISOString()
+  };
+  orders.unshift(order);
+  saveOrders();
+
+  // Notify via WhatsApp
+  const waMsg = `🛒 *నూతన ఆర్డర్ - ${SHOP.name}*\n\n`+
+    `🆔 ఆర్డర్: ${orderId}\n👤 పేరు: ${name}\n📞 ఫోన్: ${phone}\n📍 చిరునామా: ${address}\n`+
+    `💳 Payment: ${paymentMethod==='cod'?'Cash on Delivery':'PhonePe/UPI'}\n\n`+
+    `📦 వస్తువులు:\n`+items.map(i=>`• ${i.telugu} ×${i.qty} = ₹${i.price*i.qty}`).join('\n')+
+    `\n\n💰 మొత్తం: ₹${total}`;
+
+  document.getElementById('wa-notify-btn').onclick=()=>{
+    window.open('https://wa.me/91'+SHOP.phone+'?text='+encodeURIComponent(waMsg),'_blank');
+  };
+  document.getElementById('success-msg').textContent =
+    `ఆర్డర్ ID: ${orderId}\nమీకు ${SHOP.phone} నుండి call వస్తుంది!\nలేదా WhatsApp నొక్కి confirm చేయండి.`;
+  document.getElementById('success-details').innerHTML=
+    `<div class="info-row"><span class="label">పేరు</span><span class="value">${name}</span></div>`+
+    `<div class="info-row"><span class="label">Payment</span><span class="value">${paymentMethod==='cod'?'💵 Cash on Delivery':'📱 PhonePe/UPI'}</span></div>`+
+    `<div class="info-row"><span class="label">మొత్తం</span><span class="value" style="color:var(--green);font-size:18px">₹${total}</span></div>`;
+
+  cart={};
+  updateCartBadge();
+  closeModal();
+  document.getElementById('success-modal').classList.add('open');
+}
+
+function closeSuccess(){
+  document.getElementById('success-modal').classList.remove('open');
+  showTab('shop');
+  renderProducts();
+}
+
+// ══ TRACK ══
+function trackOrder(){
+  const ph=document.getElementById('track-phone').value.trim();
+  if(!ph){alert('ఫోన్ నంబర్ ఎంటర్ చేయండి');return;}
+  const myOrders=orders.filter(o=>o.phone===ph);
+  const statusInfo={
+    new:{label:'🆕 కొత్త ఆర్డర్',cls:'status-new',msg:'మీ ఆర్డర్ అందింది, confirm అవుతుంది'},
+    confirmed:{label:'✅ Confirmed',cls:'status-confirmed',msg:'మీ ఆర్డర్ confirm అయింది, తయారు చేస్తున్నాం'},
+    ready:{label:'📦 తయారు',cls:'status-ready',msg:'మీ ఆర్డర్ తయారుగా ఉంది, delivery కు వస్తోంది'},
+    delivered:{label:'🏠 Delivered',cls:'status-delivered',msg:'మీ ఆర్డర్ deliver అయింది!'},
+  };
+  if(!myOrders.length){
+    document.getElementById('track-results').innerHTML=`<div class="card"><div style="text-align:center;color:var(--gray)">❌ ${ph} కు ఆర్డర్లు కనపడలేదు</div></div>`;
+    return;
+  }
+  document.getElementById('track-results').innerHTML=myOrders.map(o=>{
+    const si=statusInfo[o.status]||statusInfo.new;
+    return `<div class="order-card">
+      <div class="order-header">
+        <div><div class="order-name">${o.name}</div><div class="order-meta">🆔 ${o.id} • ${new Date(o.time).toLocaleDateString('te-IN')}</div></div>
+        <div class="order-amount">₹${o.total}</div>
+      </div>
+      <span class="status-badge ${si.cls}">${si.label}</span>
+      <div style="font-size:11px;color:var(--green);margin:4px 0 6px">${si.msg}</div>
+      <div class="order-items">${o.items.map(i=>`${i.telugu} ×${i.qty}`).join(' • ')}</div>
+      <div class="order-addr">📍 ${o.address}</div>
+    </div>`;
+  }).join('');
+}
+
+// ══ OWNER PIN ══
+function updatePinDisplay(){
+  const disp=document.getElementById('pin-display');
+  const stars='•'.repeat(pinEntry.length)+'_'.repeat(4-pinEntry.length);
+  disp.textContent=stars.split('').join(' ');
+}
+function pinPress(v){
+  if(v==='C'){pinEntry='';updatePinDisplay();return;}
+  if(v==='OK'){
+    const saved=localStorage.getItem('owner_pin')||SHOP.owner_pin;
+    if(pinEntry===saved){
+      document.getElementById('owner-login').style.display='none';
+      document.getElementById('owner-dashboard').style.display='block';
+      renderOwnerOrders(); renderStockList();
+    } else { alert('తప్పు PIN! మళ్ళీ ప్రయత్నించండి'); pinEntry=''; updatePinDisplay(); }
+    return;
+  }
+  if(pinEntry.length<4){pinEntry+=v; updatePinDisplay();}
+  if(pinEntry.length===4){
+    const saved=localStorage.getItem('owner_pin')||SHOP.owner_pin;
+    if(pinEntry===saved){
+      setTimeout(()=>{
+        document.getElementById('owner-login').style.display='none';
+        document.getElementById('owner-dashboard').style.display='block';
+        renderOwnerOrders(); renderStockList();
+      },200);
+    } else { setTimeout(()=>{alert('తప్పు PIN!');pinEntry='';updatePinDisplay();},200); }
+  }
+}
+
+// ══ CHANGE PIN ══
+function openChangePinModal(){
+  document.getElementById('change-pin-modal').classList.add('open');
+  document.getElementById('old-pin-inp').value='';
+  document.getElementById('new-pin-inp').value='';
+  document.getElementById('confirm-pin-inp').value='';
+}
+function closeChangePinModal(){ document.getElementById('change-pin-modal').classList.remove('open'); }
+function changePin(){
+  const oldPin=document.getElementById('old-pin-inp').value.trim();
+  const newPin=document.getElementById('new-pin-inp').value.trim();
+  const confirmPin=document.getElementById('confirm-pin-inp').value.trim();
+  const saved=localStorage.getItem('owner_pin')||SHOP.owner_pin;
+  if(oldPin!==saved){ alert('పాత PIN తప్పు!'); return; }
+  if(newPin.length!==4||!/^\d{4}$/.test(newPin)){ alert('కొత్త PIN 4 digits ఉండాలి'); return; }
+  if(newPin!==confirmPin){ alert('రెండు PINలు match అవ్వలేదు'); return; }
+  localStorage.setItem('owner_pin', newPin);
+  closeChangePinModal();
+  alert('✅ PIN విజయవంతంగా మార్చబడింది!');
+}
+
+// ══ OWNER TABS ══
+function showOwnerTab(name){
+  ['orders','stock','add'].forEach(t=>{
+    const p=document.getElementById('opage-'+t);
+    const b=document.getElementById('otab-'+t);
+    if(p){p.style.display=t===name?'block':'none';}
+    if(b){b.classList.toggle('active',t===name);}
+  });
+  if(name==='stock') renderStockList();
+}
+
+// ══ OWNER ORDERS ══
+function renderOwnerOrders(){
+  const statusMap={
+    new:{label:'🆕 కొత్తది',cls:'status-new',color:'#f59e0b'},
+    confirmed:{label:'✅ Confirmed',cls:'status-confirmed',color:'#3b82f6'},
+    ready:{label:'📦 తయారు',cls:'status-ready',color:'#16a34a'},
+    delivered:{label:'🏠 Delivered',cls:'status-delivered',color:'#6b7280'},
+  };
+  const el=document.getElementById('owner-orders');
+  if(!orders.length){el.innerHTML='<div class="empty"><div class="empty-icon">📭</div><div>ఇంకా ఆర్డర్లు లేవు</div></div>';return;}
+  el.innerHTML=orders.map(o=>{
+    const sm=statusMap[o.status]||statusMap.new;
+    return `<div class="order-card">
+      <div class="order-header">
+        <div>
+          <div class="order-name">${o.name}</div>
+          <div class="order-meta">📞 ${o.phone} • 🆔 ${o.id}</div>
+          <div class="order-meta">${new Date(o.time).toLocaleString('te-IN')}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="order-amount">₹${o.total}</div>
+          <span class="status-badge ${sm.cls}">${sm.label}</span>
+        </div>
+      </div>
+      <div class="order-pay-badge">${o.payment==='cod'?'💵 Cash on Delivery':'📱 PhonePe/UPI'}</div>
+      <div class="order-items">${o.items.map(i=>`${i.telugu} ×${i.qty} (₹${i.price*i.qty})`).join(' • ')}</div>
+      <div class="order-addr">📍 ${o.address}</div>
+      <div class="status-btns">
+        ${['new','confirmed','ready','delivered'].map(s=>{
+          const sm2=statusMap[s];
+          return `<button class="status-btn${o.status===s?' active-status':''}"
+            style="${o.status===s?'background:'+sm2.color:''}"
+            onclick="setOrderStatus('${o.id}','${s}')">${sm2.label}</button>`;
+        }).join('')}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="wa-btn" style="padding:8px;font-size:12px" onclick="waCustomer('${o.id}')">📲 WhatsApp</button>
+        <button class="btn-danger" onclick="deleteOrder('${o.id}')">🗑️ తొలగించు</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setOrderStatus(orderId, status){
+  orders=orders.map(o=>o.id===orderId?{...o,status}:o);
+  saveOrders(); renderOwnerOrders();
+}
+function deleteOrder(orderId){
+  if(!confirm('ఈ ఆర్డర్ తొలగించాలా?')) return;
+  orders=orders.filter(o=>o.id!==orderId);
+  saveOrders(); renderOwnerOrders();
+}
+function clearDelivered(){
+  orders=orders.filter(o=>o.status!=='delivered');
+  saveOrders(); renderOwnerOrders();
+}
+function waCustomer(orderId){
+  const o=orders.find(x=>x.id===orderId); if(!o) return;
+  const statusMsg={
+    new:'మీ ఆర్డర్ అందింది, confirm అవుతుంది',
+    confirmed:'మీ ఆర్డర్ confirm అయింది, తయారు చేస్తున్నాం',
+    ready:'మీ ఆర్డర్ తయారుగా ఉంది, delivery కు వస్తోంది',
+    delivered:'మీ ఆర్డర్ deliver అయింది! ధన్యవాదాలు 🙏',
+  };
+  const msg=`నమస్కారం ${o.name} గారూ 🙏\n\n*శ్రీనివాస కిరాణా* నుండి:\n\n🆔 ఆర్డర్: ${o.id}\n📦 స్థితి: ${statusMsg[o.status]||''}\n💰 మొత్తం: ₹${o.total}\n\nధన్యవాదాలు! 🙏`;
+  window.open('https://wa.me/91'+o.phone+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ══ STOCK MANAGE ══
+function renderStockList(){
+  const q=(document.getElementById('stock-search')||{}).value?.toLowerCase()||'';
+  const low=products.filter(p=>p.stock<15);
+  document.getElementById('stock-count').textContent=`${products.length} వస్తువులు మొత్తం`;
+  const alertEl=document.getElementById('low-stock-alert');
+  alertEl.innerHTML=low.length?`<div class="alert-box"><div class="alert-title">⚠️ తక్కువ స్టాక్ (${low.length} వస్తువులు)</div>${low.map(p=>`<div style="font-size:12px;color:#7f1d1d">• ${p.telugu}: ${p.stock} ${p.unit}</div>`).join('')}</div>`:'';
+  const list=products.filter(p=>!q||p.telugu.includes(q)||p.english.toLowerCase().includes(q));
+  document.getElementById('stock-list').innerHTML=list.map(p=>`
+    <div class="stock-item">
+      <div class="stock-info">
+        <div class="stock-name">${p.telugu}</div>
+        <div class="stock-price">₹${p.price}/${p.unit}</div>
+      </div>
+      <div class="stock-ctrl">
+        <button class="qty-btn minus" onclick="adjustStock(${p.id},-5)">−</button>
+        <span class="stock-num${p.stock<15?' low':''}">${p.stock}</span>
+        <button class="qty-btn plus" onclick="adjustStock(${p.id},5)">+</button>
+        <button class="del-btn" onclick="deleteProduct(${p.id})" title="తొలగించు">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+function adjustStock(id, delta){
+  products=products.map(p=>p.id===id?{...p,stock:Math.max(0,p.stock+delta)}:p);
+  saveProducts(); renderStockList();
+}
+function deleteProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!confirm(`"${p?.telugu}" తొలగించాలా?`)) return;
+  products=products.filter(x=>x.id!==id);
+  saveProducts(); renderStockList(); renderProducts();
+}
+
+// ══ ADD PRODUCT ══
+function addProduct(){
+  const telugu=document.getElementById('new-telugu').value.trim();
+  const english=document.getElementById('new-english').value.trim();
+  const price=parseFloat(document.getElementById('new-price').value);
+  const stock=parseInt(document.getElementById('new-stock').value)||50;
+  const unit=document.getElementById('new-unit').value;
+  const category=document.getElementById('new-category').value;
+  if(!telugu||!price){alert('తెలుగు పేరు మరియు ధర తప్పనిసరి');return;}
+  products.push({id:Date.now(),telugu,english,unit,price,stock,category});
+  saveProducts();
+  document.getElementById('new-telugu').value='';
+  document.getElementById('new-english').value='';
+  document.getElementById('new-price').value='';
+  document.getElementById('new-stock').value='50';
+  alert('✅ వస్తువు జోడించబడింది!');
+  renderProducts();
+}
+
+// ══ INIT ══
+renderCategories();
+renderProducts();
+updatePinDisplay();
+</script>
+
+<!-- ══ CHANGE PIN MODAL ══ -->
+<div class="modal-overlay" id="change-pin-modal">
+  <div class="modal">
+    <div class="modal-title">🔐 PIN మార్చండి</div>
+    <label class="form-label">పాత PIN</label>
+    <input class="form-input" id="old-pin-inp" type="password" maxlength="4" placeholder="పాత 4-digit PIN"/>
+    <label class="form-label">కొత్త PIN</label>
+    <input class="form-input" id="new-pin-inp" type="password" maxlength="4" placeholder="కొత్త 4-digit PIN"/>
+    <label class="form-label">కొత్త PIN మళ్ళీ ఎంటర్ చేయండి</label>
+    <input class="form-input" id="confirm-pin-inp" type="password" maxlength="4" placeholder="Confirm చేయండి"/>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn-secondary" onclick="closeChangePinModal()">రద్దు</button>
+      <button class="btn-primary" onclick="changePin()" style="flex:1">✅ PIN మార్చు</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
